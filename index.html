@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moo's paint studio</title>
+<title>Moo paint studio</title>
 <meta name="claude:search" content="A children's maths painting game with a painter cow. Drag rectangles over a grid so each covers its number of squares, using tables up to 20, plus-and-times clues and logic to reveal a picture that comes alive, moves and does a trick when tapped. Each win plays pop music made from the painting. Players can type a name to put on their studio. It opens with an animated how-to-play demo, picture rules and guided practice boards. Five chapters, bright yellow studio, brush strokes and a gallery. Similar to Shikaku, an area and times-tables puzzle.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +85,7 @@ details p{max-width:66ch;margin:6px 0}
 @media(max-width:760px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);justify-items:center}main{gap:34px}#easel{width:min(100%,max(300px,calc(100dvh - 370px)))}aside{width:min(100%,680px);grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#talk,#play,#end{grid-column:1/-1}#talk{grid-row:2;grid-template-columns:92px minmax(0,1fr)}#say{min-height:76px}h2{font-size:28px}#eq{font-size:34px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.dot{display:none}}
 </style></head><body>
-<header><h1 id="title">Moo's paint studio</h1><nav><button id="help" class="go">How to play</button><button id="lev">All levels</button><select id="mus" aria-label="Music and sound"><option value="stage">Stage pop</option><option value="band">Boy band pop</option><option value="dream">Slow and dreamy</option><option value="own" disabled>Our own song</option><option value="off">Sound off</option></select></nav></header>
+<header><h1 id="title">Moo paint studio</h1><nav><button id="help" class="go">How to play</button><button id="lev">All levels</button><select id="mus" aria-label="Music and sound"><option value="stage">Stage pop</option><option value="band">Boy band pop</option><option value="dream">Slow and dreamy</option><option value="own" disabled>Our own song</option><option value="off">Sound off</option></select></nav></header>
 <div id="who" role="dialog" aria-modal="true" aria-labelledby="hello" hidden><form id="whof" autocomplete="off">
 <div id="moo2"></div><h2 id="hello">Hello, artist! I am Moo.</h2><label for="nick">What is your name?</label>
 <input id="nick" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type your first name">
@@ -454,7 +454,7 @@ const rest=v=>document.querySelectorAll('header,main,#gal,details').forEach(e=>e
 function show(){stop();dplay=true;$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
 function shut(){clearTimeout(dt);$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
 const by=()=>S.name?S.name+', ':'',up=t=>S.name?t[0].toLowerCase()+t.slice(1):t;
-function names(){$('title').textContent=(S.name||'Moo')+"'s paint studio";$('galt').textContent=S.name?S.name+"'s gallery":'Your gallery';$('rename').textContent=S.name?'Change name':'Add your name'}
+function names(){$('title').textContent=S.name?S.name+"'s paint studio":'Moo paint studio';$('galt').textContent=S.name?S.name+"'s gallery":'Your gallery';$('rename').textContent=S.name?'Change name':'Add your name'}
 function ask(){stop();$('nick').value=S.draft||S.name;$('who').hidden=false;document.body.style.overflow='hidden';rest(true);$('nick').focus()}
 function asked(n){S.asked=1;S.draft='';if(n!==null)S.name=n;$('who').hidden=true;document.body.style.overflow='';rest(false);names();draw();save();
   if(!S.how)show();else{if(S.name)say(`Hello, ${S.name}! Welcome to your studio.`,1);$('rename').focus({preventScroll:true})}}
